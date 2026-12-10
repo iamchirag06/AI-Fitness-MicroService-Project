@@ -1,0 +1,54 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'fitness-local'
+    environment: 'development'
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'userservice'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['userservice:8081']
+        labels:
+          service: 'userservice'
+
+  - job_name: 'aiservice'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['aiservice:8082']
+        labels:
+          service: 'aiservice'
+
+  - job_name: 'gateway'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['gateway:8080']
+        labels:
+          service: 'gateway'
+
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres:5432']
+        labels:
+          service: 'postgres'
+
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['host.docker.internal:9100']
+        labels:
+          service: 'node-exporter'
+
+  - job_name: 'cadvisor'
+    static_configs:
+      - targets: ['host.docker.internal:8080']
+        labels:
+          service: 'cadvisor'
+
+remote_write:
+  - url: 'http://tempo:4318/v1/traces'
+    # Optional: if using Tempo for traces

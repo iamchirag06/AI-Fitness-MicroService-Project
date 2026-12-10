@@ -1,0 +1,45 @@
+# Maven
+target/
+*.jar
+*.war
+*.ear
+*.class
+*.log
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Docker
+docker-compose.override.yml
+docker-compose.override.yml.local
+
+# Observability data
+observability/*/data/
+observability/*/logs/
+
+# Test reports
+**/target/surefire-reports/
+**/target/failsafe-reports/
+**/target/site/jacoco/
+
+# Logs
+logs/
+*.log
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar

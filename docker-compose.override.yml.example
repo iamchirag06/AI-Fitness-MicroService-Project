@@ -1,0 +1,44 @@
+# Copy this file to docker-compose.override.yml for local development
+# This file is gitignored and allows local customization
+
+services:
+  userservice:
+    build:
+      context: ./userservice
+      dockerfile: Dockerfile.local
+    volumes:
+      - ./userservice/src:/app/src
+      - ./userservice/pom.xml:/app/pom.xml
+    environment:
+      - SPRING_PROFILES_ACTIVE=local
+      - JWT_SECRET=dev-secret-key-min-32-chars-long-for-hmac-sha256
+
+  aiservice:
+    build:
+      context: ./aiservice
+      dockerfile: Dockerfile.local
+    volumes:
+      - ./aiservice/src:/app/src
+      - ./aiservice/pom.xml:/app/pom.xml
+    environment:
+      - SPRING_PROFILES_ACTIVE=local
+      - JWT_SECRET=dev-secret-key-min-32-chars-long-for-hmac-sha256
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile.local
+    volumes:
+      - ./gateway/src:/app/src
+      - ./gateway/pom.xml:/app/pom.xml
+    environment:
+      - SPRING_PROFILES_ACTIVE=local
+      - JWT_SECRET=dev-secret-key-min-32-chars-long-for-hmac-sha256
+
+  # Uncomment to enable observability stack locally
+  # prometheus:
+  # grafana:
+  # tempo:
+  # loki:
+  # otel-collector:

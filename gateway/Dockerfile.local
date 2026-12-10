@@ -1,0 +1,21 @@
+# Development Dockerfile with hot reload support
+FROM maven:3.9.6-eclipse-temurin-17
+
+WORKDIR /app
+
+# Install dev tools
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+
+# Copy pom.xml first for dependency caching
+COPY pom.xml .
+
+# Download dependencies
+RUN mvn dependency:go-offline -q
+
+# Expose ports
+EXPOSE 8080 5007
+
+# Run with hot reload (spring-boot-devtools)
+ENV MAVEN_OPTS="-Dspring-boot.run.jvmArguments=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5007"
+
+CMD ["mvn", "spring-boot:run", "-Dspring-boot.run.profiles=local"]
